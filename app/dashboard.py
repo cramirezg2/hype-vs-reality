@@ -17,7 +17,15 @@ import streamlit as st
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 # Rough date of the scraped snapshot, shown so viewers know how fresh it is.
-SNAPSHOT_LABEL = "Snapshot: 2026-07-07 — Round of 16 in progress"
+SNAPSHOT_LABEL = "Snapshot: 2026-07-07 · Round of 16 in progress"
+
+# Colors per knockout round: deeper run = brighter/greener = more worth watching.
+ROUND_COLORS = {
+    "Quarterfinals": "#22c55e",
+    "Round of 16": "#38bdf8",
+    "Round of 32": "#94a3b8",
+    "Group stage": "#64748b",
+}
 
 
 @st.cache_data
@@ -44,14 +52,30 @@ df = load_data()
 
 st.set_page_config(page_title="Hype vs. Reality — 2026 World Cup", page_icon="⚽", layout="wide")
 
+# --- Header ---------------------------------------------------------------
 st.title("⚽ Hype vs. Reality")
 st.subheader("Which 2026 World Cup teams deserve your attention in the knockouts?")
 st.caption(SNAPSHOT_LABEL)
 
+# --- KPI cards ------------------------------------------------------------
+alive = df[df["still_in_contention"]]
+eliminated = df[~df["still_in_contention"]]
+under_radar = alive.sort_values("hype_score").iloc[0]       # lowest hype still alive
+biggest_flop = eliminated.sort_values("hype_score").iloc[-1]  # highest hype, already out
+
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("🟢 Still in contention", f"{len(alive)} teams")
+k2.metric("💎 Top under-the-radar pick", under_radar["team"],
+          help="Lowest search interest among teams still alive.")
+k3.metric("📉 Biggest overhyped exit", biggest_flop["team"],
+          help="Most-Googled team that's already been knocked out.")
+k4.metric("🌍 Teams tracked", f"{len(df)}")
+
 st.markdown(
-    "**The idea:** *hype* is how much the world is Googling a team; *reality* is how "
-    "they're actually playing. Teams in the **top-left are the ones to watch** — "
-    "performing well but under the radar. Teams in the **bottom-right are overhyped**."
+    "**How to read this:** *hype* is how much the world is Googling a team; "
+    "*reality* is how they're actually playing. Teams in the **top-left are the "
+    "ones to watch** — performing well but under the radar. Teams in the "
+    "**bottom-right are overhyped**."
 )
 
 # --- Controls -------------------------------------------------------------
@@ -63,46 +87,74 @@ view = df[df["still_in_contention"]] if only_alive else df
 median_hype = df["hype_score"].median()
 median_points = df["points"].median()
 
+if only_alive:
+    color_kwargs = dict(
+        color="furthest_round",
+        color_discrete_map=ROUND_COLORS,
+        category_orders={"furthest_round": ["Quarterfinals", "Round of 16"]},
+    )
+else:
+    color_kwargs = dict(
+        color="still_in_contention",
+        color_discrete_map={True: "#22c55e", False: "#64748b"},
+    )
+
 fig = px.scatter(
     view,
     x="hype_score",
     y="points",
     text="team",
-    color="furthest_round" if only_alive else "still_in_contention",
     size="hype_score",
-    size_max=28,
+    size_max=30,
     hover_data={
         "record": True,
         "goal_difference": True,
         "furthest_round": True,
         "hype_score": ":.0f",
         "points": True,
+        "still_in_contention": False,
     },
     labels={
-        "hype_score": "Hype  →  (Google search interest, Brazil = 100)",
-        "points": "Reality  →  (group-stage points)",
+        "hype_score": "HYPE  →  Google search interest (Brazil = 100)",
+        "points": "REALITY  →  group-stage points",
         "still_in_contention": "Still in it?",
         "furthest_round": "Furthest round",
     },
+    **color_kwargs,
 )
-fig.update_traces(textposition="top center", textfont_size=10)
-fig.add_vline(x=median_hype, line_dash="dot", line_color="gray", opacity=0.5)
-fig.add_hline(y=median_points, line_dash="dot", line_color="gray", opacity=0.5)
+fig.update_traces(
+    textposition="top center",
+    textfont=dict(size=11, color="#e5e7eb"),
+    marker=dict(line=dict(width=1, color="rgba(255,255,255,0.35)"), opacity=0.9),
+)
+fig.add_vline(x=median_hype, line_dash="dot", line_color="gray", opacity=0.35)
+fig.add_hline(y=median_points, line_dash="dot", line_color="gray", opacity=0.35)
 
 # Quadrant labels positioned relative to the medians.
 x_lo, x_hi = df["hype_score"].min(), df["hype_score"].max()
 y_lo, y_hi = df["points"].min(), df["points"].max()
-for x, y, label, color in [
-    (x_lo, y_hi, "★ Watch these: strong but under-hyped", "green"),
-    (x_hi, y_hi, "Living up to the hype", "gray"),
-    (x_lo, y_lo, "Quietly out of it", "gray"),
-    (x_hi, y_lo, "Overhyped", "crimson"),
+for x, y, label, color, align in [
+    (x_lo, y_hi, "★ WATCH THESE — strong but under-hyped", "#22c55e", "left"),
+    (x_hi, y_hi, "living up to the hype", "#9ca3af", "right"),
+    (x_lo, y_lo, "quietly out of it", "#9ca3af", "left"),
+    (x_hi, y_lo, "OVERHYPED", "#f87171", "right"),
 ]:
-    fig.add_annotation(x=x, y=y, text=label, showarrow=False,
-                       font=dict(size=11, color=color), opacity=0.9)
+    fig.add_annotation(x=x, y=y, text=label, showarrow=False, xanchor=align,
+                       font=dict(size=12, color=color), opacity=0.95)
 
-fig.update_layout(height=560, margin=dict(t=30))
+fig.update_layout(
+    height=580,
+    margin=dict(t=40, b=10, l=10, r=10),
+    plot_bgcolor="rgba(0,0,0,0)",
+    paper_bgcolor="rgba(0,0,0,0)",
+    font=dict(color="#e5e7eb"),
+    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+)
+fig.update_xaxes(showgrid=False, zeroline=False)
+fig.update_yaxes(showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False)
 st.plotly_chart(fig, width="stretch")
+
+st.divider()
 
 # --- Over/under-hyped callouts -------------------------------------------
 col1, col2 = st.columns(2)

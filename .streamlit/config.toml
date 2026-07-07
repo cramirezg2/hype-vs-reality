@@ -1,0 +1,8 @@
+# Custom theme for the Hype vs. Reality dashboard.
+# Dark base with a "pitch green" accent to feel sporty without being loud.
+[theme]
+primaryColor = "#22c55e"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#161b26"
+textColor = "#f4f6fb"
+font = "sans serif"
