@@ -1,0 +1,49 @@
+team,group,matches_played,wins,draws,losses,goals_for,goals_against,goal_difference,points,furthest_round,still_in_contention
+France,I,3,3,0,0,10,2,8,9,Quarterfinals,True
+Morocco,C,3,2,1,0,6,3,3,7,Quarterfinals,True
+Spain,H,3,2,1,0,5,0,5,7,Quarterfinals,True
+England,L,3,2,1,0,6,2,4,7,Quarterfinals,True
+Norway,I,3,2,0,1,8,7,1,6,Quarterfinals,True
+Belgium,G,3,1,2,0,6,2,4,5,Quarterfinals,True
+Argentina,J,3,3,0,0,8,1,7,9,Round of 16,True
+Switzerland,B,3,2,1,0,7,3,4,7,Round of 16,True
+Colombia,K,3,2,1,0,4,1,3,7,Round of 16,True
+Egypt,G,3,1,2,0,5,3,2,5,Round of 16,True
+Mexico,A,3,3,0,0,6,0,6,9,Round of 16,False
+Brazil,C,3,2,1,0,7,1,6,7,Round of 16,False
+United States,D,3,2,0,1,8,4,4,6,Round of 16,False
+Portugal,K,3,1,2,0,6,1,5,5,Round of 16,False
+Canada,B,3,1,1,1,8,3,5,4,Round of 16,False
+Paraguay,D,3,1,1,1,2,4,-2,4,Round of 16,False
+Netherlands,F,3,2,1,0,10,4,6,7,Round of 32,False
+Germany,E,3,2,0,1,10,4,6,6,Round of 32,False
+Ivory Coast,E,3,2,0,1,4,2,2,6,Round of 32,False
+Croatia,L,3,2,0,1,5,5,0,6,Round of 32,False
+Japan,F,3,1,2,0,7,3,4,5,Round of 32,False
+South Africa,A,3,1,1,1,2,3,-1,4,Round of 32,False
+Bosnia and Herzegovina,B,3,1,1,1,5,6,-1,4,Round of 32,False
+Australia,D,3,1,1,1,2,2,0,4,Round of 32,False
+Ecuador,E,3,1,1,1,2,2,0,4,Round of 32,False
+Sweden,F,3,1,1,1,7,7,0,4,Round of 32,False
+Austria,J,3,1,1,1,6,6,0,4,Round of 32,False
+Algeria,J,3,1,1,1,5,7,-2,4,Round of 32,False
+DR Congo,K,3,1,1,1,4,3,1,4,Round of 32,False
+Ghana,L,3,1,1,1,2,2,0,4,Round of 32,False
+Cape Verde,H,3,0,3,0,2,2,0,3,Round of 32,False
+Senegal,I,3,1,0,2,8,6,2,3,Round of 32,False
+South Korea,A,3,1,0,2,2,3,-1,3,Group stage,False
+Scotland,C,3,1,0,2,1,4,-3,3,Group stage,False
+Turkey,D,3,1,0,2,3,5,-2,3,Group stage,False
+Iran,G,3,0,3,0,3,3,0,3,Group stage,False
+Uruguay,H,3,0,2,1,3,4,-1,2,Group stage,False
+Saudi Arabia,H,3,0,2,1,1,5,-4,2,Group stage,False
+Czech Republic,A,3,0,1,2,2,6,-4,1,Group stage,False
+Qatar,B,3,0,1,2,2,10,-8,1,Group stage,False
+Curaçao,E,3,0,1,2,1,9,-8,1,Group stage,False
+New Zealand,G,3,0,1,2,4,10,-6,1,Group stage,False
+Haiti,C,3,0,0,3,2,8,-6,0,Group stage,False
+Tunisia,F,3,0,0,3,2,12,-10,0,Group stage,False
+Iraq,I,3,0,0,3,1,12,-11,0,Group stage,False
+Jordan,J,3,0,0,3,3,8,-5,0,Group stage,False
+Uzbekistan,K,3,0,0,3,2,11,-9,0,Group stage,False
+Panama,L,3,0,0,3,0,4,-4,0,Group stage,False
