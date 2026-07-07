@@ -1,0 +1,7 @@
+pytrends
+pandas
+requests
+beautifulsoup4
+streamlit
+plotly
+lxml
